@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: 'Inter', sans-serif;
+
+  /* Colors */
+  --color-bg-primary: #09090f;
+  --color-bg-surface: #12121a;
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #7c3aed;
+  --color-accent-soft: #a78bfa;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #a1a1aa;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-muted: #3f3f46;
+
+  /* Typography Sizes */
+  --text-hero-title: clamp(2.375rem, 5vw, 4rem);
+  --text-subtitle: 0.8125rem;
+  --text-body: 1rem;
+  --text-nav: 0.875rem;
+  --text-logo: 1.625rem;
+
+  /* Spacing & Layout */
+  --spacing-section-x: 10%;
+  --spacing-navbar-h: 5.625rem;
+  --spacing-container-max: 40.625rem;
+
+  /* Border Radius */
+  --radius-btn: 0.5rem;
+  --radius-card: 1rem;
+  --radius-full: 9999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
