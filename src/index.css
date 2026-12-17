@@ -8,6 +8,7 @@
   /* Colors */
   --color-bg-primary: #09090f;
   --color-bg-surface: #12121a;
+  --color-card-hover: #181824;
   --color-accent: #8b5cf6;
   --color-accent-hover: #7c3aed;
   --color-accent-soft: #a78bfa;
@@ -15,23 +16,59 @@
   --color-text-muted: #a1a1aa;
   --color-border-subtle: rgba(255, 255, 255, 0.08);
   --color-border-muted: #3f3f46;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
 
-  /* Typography Sizes */
+  /* Typography */
   --text-hero-title: clamp(2.375rem, 5vw, 4rem);
+  --text-section-title: clamp(1.875rem, 3.5vw, 2.5rem);
+  --text-card-title: 1.25rem;
   --text-subtitle: 0.8125rem;
   --text-body: 1rem;
   --text-nav: 0.875rem;
   --text-logo: 1.625rem;
+  --text-monogram: 5.25rem;
 
-  /* Spacing & Layout */
+  /* Spacing & Sizing */
   --spacing-section-x: 10%;
+  --spacing-section-y: 6rem;
   --spacing-navbar-h: 5.625rem;
-  --spacing-container-max: 40.625rem;
+  --spacing-hero-max: 40.625rem;
+  --spacing-desc-max: 32.5rem;
+  --spacing-visual-box: 21.875rem;
+  --spacing-visual-circle: 17.5rem;
+  --spacing-project-img: 13rem;
+  --spacing-progress-h: 0.1875rem;
+  --spacing-nav-max: 75rem;
+  --color-nav-surface: rgba(18, 18, 26, 0.78);
 
   /* Border Radius */
   --radius-btn: 0.5rem;
   --radius-card: 1rem;
   --radius-full: 9999px;
+
+  --animate-float-slow: floatSlow 3s ease-in-out infinite;
+  --animate-fade-up: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {
