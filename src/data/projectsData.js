@@ -1,32 +1,26 @@
 export const projectsData = [
   {
-    id: 1,
-    title: "Link Vault",
-    category: "React",
-    description:
-      "A modern bookmark and link management web application featuring a complete authentication flow, protected routes, and clean UI tokens.",
-    tech: ["React", "Tailwind CSS", "Zustand", "Formik"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
+    id: "user-management-app",
+    category: "CRUD & State",
+    title: "User Management Dashboard",
+    summary:
+      "Web app with localStorage persistence, dynamic table rendering, and inline record updates built with HTML, CSS, and JavaScript.",
+    stack: ["HTML", "CSS", "JavaScript", "localStorage"],
   },
   {
-    id: 2,
-    title: "Business Operations Manager",
-    category: "JavaScript",
-    description:
-      "Browser-based client, job, and payment tracking dashboard with full CRUD operations and persistent local state.",
-    tech: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
+    id: "todo-coursework",
+    category: "Coursework",
+    title: "Interactive Todo Workspace",
+    summary:
+      "Task manager supporting creation, completion toggling, editing, and deletion for coursework evaluation.",
+    stack: ["Bootstrap", "JavaScript", "DOM"],
   },
   {
-    id: 3,
-    title: "Automotive Showcase Platform",
-    category: "UI / Bootstrap",
-    description:
-      "Multi-page responsive automotive website showcasing vehicle specs, custom styling galleries, and interactive booking sections.",
-    tech: ["HTML5", "CSS3", "Bootstrap"],
-    liveUrl: "https://github.com",
-    githubUrl: "https://github.com",
+    id: "automotive-portal",
+    category: "Multi-Page UI",
+    title: "Automotive Showcase & Auth",
+    summary:
+      "Multi-page automotive site paired with Sign In and Sign Up screens modeled after a Figma layout for instructor review.",
+    stack: ["HTML", "CSS", "Bootstrap", "Figma"],
   },
 ];

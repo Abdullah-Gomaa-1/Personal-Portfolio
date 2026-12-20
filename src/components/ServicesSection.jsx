@@ -1,38 +1,53 @@
-import SectionHeader from "./SectionHeader";
-import { servicesData } from "../data/servicesData";
+import { FiCode, FiLayers, FiDatabase } from "react-icons/fi";
+import Reveal from "./Reveal";
+import useUiStore from "../store/useUiStore";
+import { translations } from "../data/translations";
+
+const iconsById = {
+  "react-apps": FiCode,
+  "design-tokens": FiLayers,
+  "crud-systems": FiDatabase,
+};
 
 function ServicesSection() {
+  const lang = useUiStore((s) => s.lang);
+  const t = translations[lang]?.services || translations.en.services;
+
   return (
     <section
       id="services"
-      className="py-section-y px-section-x border-t border-border-subtle"
+      className="py-[var(--spacing-section-y)] px-[var(--spacing-section-x)] border-t border-border-subtle"
     >
-      <SectionHeader
-        subtitle="WHAT I OFFER"
-        title="My"
-        highlight="Services."
-      />
+      <div className="max-w-6xl mx-auto space-y-12">
+        <Reveal className="space-y-2">
+          <p className="text-subtitle font-semibold tracking-widest text-accent uppercase">
+            {t.eyebrow}
+          </p>
+          <h2 className="text-section-title font-bold text-text-primary">
+            {t.title}
+          </h2>
+        </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {servicesData.map((service) => {
-          const ServiceIcon = service.icon;
-          return (
-            <div
-              key={service.id}
-              className="p-8 bg-bg-surface border border-border-subtle hover:border-accent hover:bg-card-hover rounded-card transition-all duration-300 group"
-            >
-              <div className="w-12 h-12 rounded-btn bg-accent/15 text-accent group-hover:bg-accent group-hover:text-text-primary flex items-center justify-center mb-6 transition-colors duration-300">
-                <ServiceIcon className="text-2xl" />
-              </div>
-              <h3 className="text-card-title font-bold text-text-primary mb-3">
-                {service.title}
-              </h3>
-              <p className="text-nav text-text-muted leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          );
-        })}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {t.items.map((service, index) => {
+            const Icon = iconsById[service.id] || FiCode;
+            return (
+              <Reveal key={service.id} delay={index * 60}>
+                <div className="group surface-card h-full p-6 rounded-card border border-border-subtle hover:border-accent/45 space-y-4">
+                  <div className="w-11 h-11 rounded-btn bg-accent/15 text-accent flex items-center justify-center text-xl transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
+                    <Icon />
+                  </div>
+                  <h3 className="text-card-title font-semibold text-text-primary">
+                    {service.title}
+                  </h3>
+                  <p className="text-body text-text-muted leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

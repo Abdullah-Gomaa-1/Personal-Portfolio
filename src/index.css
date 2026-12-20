@@ -1,21 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+:root {
+  --bg-primary: #09090f;
+  --bg-surface: #12121a;
+  --card-hover: #181824;
+  --nav-surface: rgba(18, 18, 26, 0.88);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-rim: rgba(255, 255, 255, 0.16);
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --accent-soft: #a78bfa;
+  --text-primary: #ffffff;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-muted: #3f3f46;
+}
+
+html.light {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --card-hover: #f1f5f9;
+  --nav-surface: rgba(255, 255, 255, 0.9);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-rim: rgba(124, 58, 237, 0.22);
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: #6d28d9;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-muted: #cbd5e1;
+}
 
 @theme {
   /* Fonts */
   --font-sans: 'Inter', sans-serif;
 
   /* Colors */
-  --color-bg-primary: #09090f;
-  --color-bg-surface: #12121a;
-  --color-card-hover: #181824;
-  --color-accent: #8b5cf6;
-  --color-accent-hover: #7c3aed;
-  --color-accent-soft: #a78bfa;
-  --color-text-primary: #ffffff;
-  --color-text-muted: #a1a1aa;
-  --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-muted: #3f3f46;
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-card-hover: var(--card-hover);
+  --color-nav-surface: var(--nav-surface);
+  --color-glass-highlight: var(--glass-highlight);
+  --color-glass-rim: var(--glass-rim);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-muted: var(--border-muted);
   --color-danger: #ef4444;
   --color-success: #22c55e;
 
@@ -40,29 +75,29 @@
   --spacing-project-img: 13rem;
   --spacing-progress-h: 0.1875rem;
   --spacing-nav-max: 75rem;
-  --color-nav-surface: rgba(18, 18, 26, 0.78);
 
   /* Border Radius */
   --radius-btn: 0.5rem;
   --radius-card: 1rem;
   --radius-full: 9999px;
 
-  --animate-float-slow: floatSlow 3s ease-in-out infinite;
-  --animate-fade-up: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* Animations */
+  --animate-float-slow: floatSlow 7s ease-in-out infinite;
+  --animate-fade-up: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 
   @keyframes floatSlow {
     0%, 100% {
       transform: translateY(0px);
     }
     50% {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
   }
 
   @keyframes fadeUp {
     0% {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(16px);
     }
     100% {
       opacity: 1;
@@ -72,11 +107,65 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+}
+
+html,
+body {
+  overflow-x: clip;
+  overflow-y: auto;
+  height: auto;
+  min-height: 100%;
+}
+
+html[dir="rtl"] body {
+  font-family: 'Cairo', var(--font-sans);
 }
 
 body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
+}
+
+.glass-panel {
+  background-color: var(--color-nav-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 0 var(--color-glass-highlight),
+    0 8px 20px -14px rgba(9, 9, 15, 0.45);
+}
+
+.surface-card {
+  background-color: var(--color-bg-surface);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.surface-card:hover {
+  background-color: var(--color-card-hover);
+}
+
+.theme-transitioning,
+.theme-transitioning * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: themeCircleReveal 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes themeCircleReveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 24px));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 24px));
+  }
 }

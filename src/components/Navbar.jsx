@@ -1,38 +1,102 @@
 import { useEffect, useState } from "react";
-import { HiMenuAlt3, HiX } from "react-icons/hi";
-import { FiArrowUpRight } from "react-icons/fi";
+import { flushSync } from "react-dom";
+import {
+  FiHome,
+  FiUser,
+  FiGrid,
+  FiFolder,
+  FiMail,
+  FiSun,
+  FiMoon,
+} from "react-icons/fi";
 import useUiStore from "../store/useUiStore";
-
-const navLinks = [
-  { id: "home", name: "Home", href: "#home" },
-  { id: "about", name: "About", href: "#about" },
-  { id: "services", name: "Services", href: "#services" },
-  { id: "projects", name: "Projects", href: "#projects" },
-  { id: "contact", name: "Contact", href: "#contact" },
-];
+import { translations } from "../data/translations";
 
 function Navbar() {
   const {
-    isMobileMenuOpen,
-    toggleMobileMenu,
-    closeMobileMenu,
     activeSection,
     setActiveSection,
+    theme,
+    toggleTheme,
+    lang,
+    toggleLang,
   } = useUiStore();
-
-  const [scrolled, setScrolled] = useState(false);
+  const [hoveredId, setHoveredId] = useState(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
+  const t = translations[lang]?.nav || translations.en.nav;
+
+  const navLinks = [
+    { id: "home", name: t.home, href: "#home", icon: FiHome },
+    { id: "about", name: t.about, href: "#about", icon: FiUser },
+    { id: "services", name: t.services, href: "#services", icon: FiGrid },
+    { id: "projects", name: t.projects, href: "#projects", icon: FiFolder },
+    { id: "contact", name: t.contact, href: "#contact", icon: FiMail },
+  ];
+
+  // مزامنة كلاس light و dir و lang مع html
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "light") {
+      root.classList.add("light");
+    } else {
+      root.classList.remove("light");
+    }
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    root.lang = lang;
+  }, [theme, lang]);
+
+  // تبديل الثيم بأنيميشن الكورة من مكان ضغطة الزرار
+  const handleThemeToggle = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
+    const y = event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
+
+    const maxX = Math.max(x, window.innerWidth - x);
+    const maxY = Math.max(y, window.innerHeight - y);
+    const radius = Math.hypot(maxX, maxY);
+
+    const root = document.documentElement;
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-r", `${radius}px`);
+
+    const applyThemeChange = () => {
+      root.classList.add("theme-transitioning");
+      flushSync(() => {
+        toggleTheme();
+      });
+      const nextTheme = useUiStore.getState().theme;
+      if (nextTheme === "light") {
+        root.classList.add("light");
+      } else {
+        root.classList.remove("light");
+      }
+    };
+
+    if (typeof document.startViewTransition === "function") {
+      const transition = document.startViewTransition(applyThemeChange);
+      transition.finished.finally(() => {
+        root.classList.remove("theme-transitioning");
+      });
+    } else {
+      applyThemeChange();
+      root.classList.remove("theme-transitioning");
+    }
+  };
+
+  // حساب نسبة امتلاء الكبسولة وحالة التمرير
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 24);
+      setIsScrolled(currentScrollY > 20);
 
       const docHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
       const progress = docHeight > 0 ? (currentScrollY / docHeight) * 100 : 0;
-      setScrollProgress(progress);
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -40,9 +104,11 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // تتبع القسم النشط أثناء التمرير
   useEffect(() => {
-    const sections = navLinks
-      .map((item) => document.getElementById(item.id))
+    const sectionIds = ["home", "about", "services", "projects", "contact"];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
       .filter(Boolean);
 
     if (!sections.length) return;
@@ -66,102 +132,112 @@ function Navbar() {
   }, [setActiveSection]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-nav-surface backdrop-blur-xl border-b border-border-subtle shadow-lg"
-          : "bg-bg-primary/60 backdrop-blur-md border-b border-transparent"
-      }`}
-    >
-      <nav className="max-w-nav-max mx-auto px-section-x h-navbar-h flex items-center justify-between">
-        {/* Brand */}
-        <a
-          href="#home"
-          onClick={closeMobileMenu}
-          className="text-logo font-extrabold tracking-tight text-text-primary flex items-center gap-1"
-        >
-          <span>Abdullah</span>
-          <span className="text-accent">.</span>
-        </a>
+    <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[95vw]">
+      <nav
+        aria-label="Primary Navigation"
+        onMouseLeave={() => setHoveredId(null)}
+        className={`glass-panel relative overflow-hidden flex items-center gap-1.5 sm:gap-2 p-2 rounded-full border transition-all duration-300 ease-out ${
+          isScrolled
+            ? "border-glass-rim shadow-xl shadow-accent/15"
+            : "border-border-subtle shadow-lg shadow-accent/10"
+        }`}
+      >
+        {/* لمعان زجاجي علوي خفيف */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-glass-highlight to-transparent"
+        />
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-2 bg-bg-surface/80 border border-border-subtle px-2 py-1.5 rounded-full">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`px-4 py-2 rounded-full text-nav font-medium transition-all duration-300 ${
-                  isActive
-                    ? "bg-accent text-text-primary shadow-sm"
-                    : "text-text-muted hover:text-text-primary"
+        {/* تعبئة السكرول داخل الكبسولة */}
+        <div
+          aria-hidden="true"
+          style={{ width: `${scrollProgress}%` }}
+          className="pointer-events-none absolute inset-y-0 start-0 bg-gradient-to-r from-accent/20 via-accent/30 to-accent/20 border-e border-accent/60 transition-[width] duration-150 ease-out"
+        />
+
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = activeSection === link.id;
+          const isHovered = hoveredId === link.id;
+
+          return (
+            <a
+              key={link.id}
+              href={link.href}
+              aria-current={isActive ? "page" : undefined}
+              onClick={() => setActiveSection(link.id)}
+              onMouseEnter={() => setHoveredId(link.id)}
+              className={`group relative z-10 flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300 ease-out active:scale-95 ${
+                isHovered
+                  ? "px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base"
+                  : "px-3 sm:px-4 py-2 text-nav"
+              } ${
+                isActive
+                  ? "bg-accent/90 text-white shadow-md shadow-accent/35 ring-1 ring-glass-highlight"
+                  : "text-text-muted hover:text-text-primary hover:bg-card-hover/80"
+              }`}
+            >
+              <Icon
+                className={`shrink-0 transition-all duration-300 ease-out ${
+                  isHovered ? "text-lg sm:text-xl" : "text-base sm:text-lg"
                 }`}
-              >
-                {link.name}
-              </a>
-            );
-          })}
-        </div>
+              />
+              <span className="hidden sm:inline">{link.name}</span>
 
-        {/* Desktop CTA */}
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 bg-bg-surface hover:bg-accent border border-border-muted hover:border-accent rounded-btn text-nav font-semibold text-text-primary transition-all duration-300"
-        >
-          <span>Let's Talk</span>
-          <FiArrowUpRight className="text-base" />
-        </a>
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block w-1.5 h-1.5 rounded-full bg-white/90"
+                />
+              )}
 
-        {/* Mobile Menu Button */}
+              {isHovered && (
+                <span className="sm:hidden absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-btn bg-bg-surface border border-border-subtle text-subtitle text-text-primary whitespace-nowrap pointer-events-none shadow-md">
+                  {link.name}
+                </span>
+              )}
+            </a>
+          );
+        })}
+
+        <div className="relative z-10 w-px h-6 bg-border-subtle mx-0.5 sm:mx-1" />
+
+        {/* زر تبديل اللغة AR / EN */}
         <button
-          onClick={toggleMobileMenu}
-          className="md:hidden p-2 rounded-btn border border-border-subtle bg-bg-surface text-xl text-text-primary focus:outline-none"
-          aria-label="Toggle Menu"
+          type="button"
+          onClick={toggleLang}
+          onMouseEnter={() => setHoveredId("lang")}
+          aria-label={t.switchLang}
+          title={t.switchLang}
+          className={`relative z-10 flex items-center justify-center rounded-full text-subtitle font-bold tracking-wider text-text-muted hover:text-accent hover:bg-card-hover/80 transition-all duration-300 ease-out active:scale-95 cursor-pointer ${
+            hoveredId === "lang" ? "px-3.5 py-2.5" : "px-2.5 py-2"
+          }`}
         >
-          {isMobileMenuOpen ? <HiX /> : <HiMenuAlt3 />}
+          {t.langBadge}
+        </button>
+
+        {/* زر الدارك / لايت مع أنيميشن الكورة */}
+        <button
+          type="button"
+          onClick={handleThemeToggle}
+          onMouseEnter={() => setHoveredId("theme")}
+          aria-label={theme === "dark" ? t.switchToLight : t.switchToDark}
+          title={theme === "dark" ? t.switchToLight : t.switchToDark}
+          className={`relative z-10 flex items-center justify-center rounded-full text-text-muted hover:text-accent hover:bg-card-hover/80 transition-all duration-300 ease-out active:scale-95 cursor-pointer ${
+            hoveredId === "theme"
+              ? "px-3.5 py-2.5 text-lg sm:text-xl"
+              : "p-2.5 text-base sm:text-lg"
+          }`}
+        >
+          <span
+            className={`transition-transform duration-300 ${
+              hoveredId === "theme" ? "rotate-12 scale-110" : "rotate-0"
+            }`}
+          >
+            {theme === "dark" ? <FiSun /> : <FiMoon />}
+          </span>
         </button>
       </nav>
-
-      {/* Mobile Drawer */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-bg-surface border-t border-border-subtle px-section-x py-6 flex flex-col gap-3">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={closeMobileMenu}
-                className={`px-4 py-3 rounded-btn text-nav font-medium transition-colors ${
-                  isActive
-                    ? "bg-accent/15 text-accent-soft border border-accent/30"
-                    : "text-text-muted hover:text-text-primary hover:bg-card-hover"
-                }`}
-              >
-                {link.name}
-              </a>
-            );
-          })}
-
-          <a
-            href="#contact"
-            onClick={closeMobileMenu}
-            className="mt-2 px-5 py-3 bg-accent hover:bg-accent-hover rounded-btn text-nav font-semibold text-text-primary flex items-center justify-center gap-2 transition-colors"
-          >
-            <span>Let's Talk</span>
-            <FiArrowUpRight />
-          </a>
-        </div>
-      )}
-
-      {/* Top Scroll Progress Indicator */}
-      <div className="w-full h-progress-h bg-transparent">
-        <div
-          className="h-full bg-accent transition-all duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
     </header>
   );
 }
