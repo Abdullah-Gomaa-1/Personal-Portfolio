@@ -5,7 +5,7 @@
   --bg-primary: #09090f;
   --bg-surface: #12121a;
   --card-hover: #181824;
-  --nav-surface: rgba(18, 18, 26, 0.88);
+  --nav-surface: rgba(18, 18, 26, 0.92);
   --glass-highlight: rgba(255, 255, 255, 0.14);
   --glass-rim: rgba(255, 255, 255, 0.16);
   --accent: #8b5cf6;
@@ -15,14 +15,15 @@
   --text-muted: #a1a1aa;
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-muted: #3f3f46;
+  --nav-clearance: 6rem;
 }
 
 html.light {
   --bg-primary: #f8fafc;
   --bg-surface: #ffffff;
   --card-hover: #f1f5f9;
-  --nav-surface: rgba(255, 255, 255, 0.9);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --nav-surface: rgba(255, 255, 255, 0.94);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
   --glass-rim: rgba(124, 58, 237, 0.22);
   --accent: #7c3aed;
   --accent-hover: #6d28d9;
@@ -34,10 +35,8 @@ html.light {
 }
 
 @theme {
-  /* Fonts */
   --font-sans: 'Inter', sans-serif;
 
-  /* Colors */
   --color-bg-primary: var(--bg-primary);
   --color-bg-surface: var(--bg-surface);
   --color-card-hover: var(--card-hover);
@@ -54,118 +53,152 @@ html.light {
   --color-danger: #ef4444;
   --color-success: #22c55e;
 
-  /* Typography */
-  --text-hero-title: clamp(2.375rem, 5vw, 4rem);
-  --text-section-title: clamp(1.875rem, 3.5vw, 2.5rem);
-  --text-card-title: 1.25rem;
+  --text-hero-title: clamp(2rem, 4.6vw, 3.75rem);
+  --text-section-title: clamp(1.6rem, 3vw, 2.35rem);
+  --text-card-title: 1.2rem;
   --text-subtitle: 0.8125rem;
-  --text-body: 1rem;
+  --text-body: 0.975rem;
   --text-nav: 0.875rem;
-  --text-logo: 1.625rem;
-  --text-monogram: 5.25rem;
+  --text-logo: 1.5rem;
+  --text-monogram: 2.75rem;
 
-  /* Spacing & Sizing */
-  --spacing-section-x: 10%;
-  --spacing-section-y: 6rem;
-  --spacing-navbar-h: 5.625rem;
-  --spacing-hero-max: 40.625rem;
-  --spacing-desc-max: 32.5rem;
-  --spacing-visual-box: 21.875rem;
-  --spacing-visual-circle: 17.5rem;
-  --spacing-project-img: 13rem;
+  --spacing-section-x: 6%;
   --spacing-progress-h: 0.1875rem;
   --spacing-nav-max: 75rem;
 
-  /* Border Radius */
   --radius-btn: 0.5rem;
   --radius-card: 1rem;
   --radius-full: 9999px;
+}
 
-  /* Animations */
-  --animate-float-slow: floatSlow 7s ease-in-out infinite;
-  --animate-fade-up: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-
-  @keyframes floatSlow {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  @keyframes fadeUp {
-    0% {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Cairo', var(--font-sans);
   }
 }
 
-html {
-  scroll-behavior: auto;
-}
-
-html,
-body {
-  overflow-x: clip;
-  overflow-y: auto;
-  height: auto;
-  min-height: 100%;
-}
-
-html[dir="rtl"] body {
-  font-family: 'Cairo', var(--font-sans);
-}
-
-body {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-sans);
+@media (min-width: 1536px) {
+  :root {
+    --spacing-nav-max: 80rem;
+  }
 }
 
 .glass-panel {
-  background-color: var(--color-nav-surface);
+  background-color: var(--nav-surface);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow:
-    inset 0 1px 0 0 var(--color-glass-highlight),
+    inset 0 1px 0 0 var(--glass-highlight),
     0 8px 20px -14px rgba(9, 9, 15, 0.45);
 }
 
-.surface-card {
-  background-color: var(--color-bg-surface);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+.intro-curtain {
+  transition:
+    clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.45s ease 0.45s;
 }
 
-.surface-card:hover {
-  background-color: var(--color-card-hover);
+.intro-open {
+  clip-path: inset(0% 50% 0% 50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-closed {
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.starfield-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes orbitSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbitSpinCw 22s linear infinite;
+}
+
+.orbit-ring-ccw {
+  animation: orbitSpinCcw 16s linear infinite;
+}
+
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.16) 0%,
+    rgba(124, 58, 237, 0.05) 45%,
+    transparent 72%
+  );
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-aura {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .starfield-canvas,
+  .orbit-ring-cw,
+  .orbit-ring-ccw {
+    animation: none !important;
+  }
 }
 
 .theme-transitioning,
 .theme-transitioning * {
   transition: none !important;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  animation: themeCircleReveal 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes themeCircleReveal {
-  from {
-    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 24px));
-  }
-  to {
-    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 24px));
-  }
 }

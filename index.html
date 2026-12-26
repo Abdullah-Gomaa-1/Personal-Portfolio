@@ -4,7 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+    <meta name="theme-color" content="#09090f" />
+    <meta
+      name="description"
+      content="AG. Studio — Abdullah Gomaa Front-End Developer portfolio built with React, Tailwind CSS, and bilingual RTL/LTR support."
+    />
+    <title>AG. Studio // 2027 — Abdullah Gomaa</title>
+    <script>
+      (function () {
+        try {
+          var savedLang = localStorage.getItem("ag_lang");
+          var lang = savedLang === "ar" || savedLang === "en" ? savedLang : "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+          var savedTheme = localStorage.getItem("ag_theme");
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches;
+          var isLight =
+            savedTheme === "light" || (!savedTheme && prefersLight);
+          document.documentElement.classList.toggle("light", isLight);
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

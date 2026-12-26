@@ -1,288 +1,455 @@
 export const translations = {
   en: {
     nav: {
-      home: "Home",
-      about: "About",
-      services: "Services",
-      projects: "Projects",
-      contact: "Contact",
-      switchToLight: "Switch to Light Mode",
-      switchToDark: "Switch to Dark Mode",
-      switchLang: "Switch to Arabic",
-      langBadge: "AR",
+      chapters: ["Hero", "About", "Services", "Projects", "Contact"],
+      replayIntro: "Intro",
+      langLabel: "AR",
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme",
     },
-    hero: {
-      badge: "FRONTEND DEVELOPER • REACT, VITE & TAILWIND",
-      title: "Clean Front-End Interfaces Built With Discipline",
-      description:
-        "Undergraduate developer crafting responsive React applications, design-token systems, and transparent interactive flows with predictable state and clear architecture.",
-      primaryCta: "View Projects",
-      secondaryCta: "Contact Me",
-      monogram: "FE",
-    },
-    about: {
-      eyebrow: "ABOUT ME",
-      title: "Transparent Code, Practical Execution",
-      p1: "I am an undergraduate student and front-end developer focused on turning UI specs into maintainable React applications using Vite, Tailwind CSS, react-router-dom, axios, zustand, formik, and yup.",
-      p2: "My workflow favors incremental, readable implementations over heavy abstractions—spanning DOM and localStorage utilities, instructor-reviewed GitHub repositories, and coursework experience with C# Windows Forms and SQL Server.",
-      highlights: [
-        { label: "Core Stack", value: "React • Vite • Tailwind" },
-        { label: "State & Forms", value: "Zustand • Formik • Yup" },
-        { label: "Engineering", value: "Git • Conventional Commits" },
-      ],
-    },
-    services: {
-      eyebrow: "SERVICES",
-      title: "What I Build",
-      items: [
-        {
-          id: "react-apps",
-          title: "React & Vite Applications",
-          description:
-            "Multi-section portfolios and SPAs wired with react-router-dom, axios, zustand, and validated formik + yup workflows.",
-        },
-        {
-          id: "design-tokens",
-          title: "Tokenized UI & Glass Surfaces",
-          description:
-            "Centralized CSS custom properties, dark/light view transitions, and responsive layouts built without hardcoded values.",
-        },
-        {
-          id: "crud-systems",
-          title: "CRUD & Data-Driven Interfaces",
-          description:
-            "Dynamic tables, localStorage persistence, and structured client workflows backed by clean Git history.",
-        },
-      ],
-    },
-    projects: {
-      eyebrow: "PROJECTS",
-      title: "Selected Work",
-      filterAll: "All",
-      viewDetails: "Inspect",
-      closeModal: "Close",
-      highlightsLabel: "Key Implementation Details",
-      stackLabel: "Stack",
-      repoLabel: "GitHub Repository",
-      demoLabel: "Live Preview",
-      items: [
-        {
-          id: "user-management-app",
-          category: "CRUD & State",
-          filter: "JavaScript",
-          title: "User Management Dashboard",
-          summary:
-            "Web app with localStorage persistence, dynamic table rendering, and inline record updates built with HTML, CSS, and JavaScript.",
-          details:
-            "Built around a single source of truth in localStorage so table rows stay in sync after create, edit, and delete operations without page reloads.",
-          highlights: [
-            "Dynamic DOM table rendering with querySelector & innerHTML",
-            "Inline row editing and validation before persistence",
-            "Clean separation between state helpers and UI rendering",
-          ],
-          stack: ["HTML", "CSS", "JavaScript", "localStorage"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-        {
-          id: "todo-coursework",
-          category: "Coursework",
-          filter: "Bootstrap",
-          title: "Interactive Todo Workspace",
-          summary:
-            "Task manager supporting creation, completion toggling, editing, and deletion for coursework evaluation.",
-          details:
-            "Focused on responsive grid spacing and immediate feedback for daily coursework tasks using Bootstrap components and vanilla JS.",
-          highlights: [
-            "Completion toggle states with clear visual hierarchy",
-            "Edit-in-place flow with keyboard and button triggers",
-            "Submitted and verified for instructor coursework review",
-          ],
-          stack: ["Bootstrap", "JavaScript", "DOM"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-        {
-          id: "automotive-portal",
-          category: "Multi-Page UI",
-          filter: "Bootstrap",
-          title: "Automotive Showcase & Auth",
-          summary:
-            "Multi-page automotive site paired with Sign In and Sign Up screens modeled after a Figma layout for instructor review.",
-          details:
-            "Translates a Figma layout into consistent multi-page navigation and authentication forms while preserving spacing and contrast.",
-          highlights: [
-            "Cohesive multi-page navigation across catalog and auth views",
-            "Figma-to-Bootstrap layout fidelity on desktop and mobile",
-            "Structured for straightforward React migration",
-          ],
-          stack: ["HTML", "CSS", "Bootstrap", "Figma"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-      ],
-    },
-    contact: {
-      eyebrow: "CONTACT",
-      title: "Let’s Collaborate",
+
+    intro: {
+      kicker: "01 // ENTRY GATE",
+      title: "Abdullah Gomaa",
       subtitle:
-        "Open to front-end internships, junior roles, and code reviews.",
-      nameLabel: "Name",
-      emailLabel: "Email",
-      messageLabel: "Message",
-      submit: "Send Message",
-      sentMessage: "Message validated and ready.",
-      validation: {
-        nameMin: "Too short",
-        nameRequired: "Name is required",
-        emailInvalid: "Invalid email",
-        emailRequired: "Email is required",
-        messageMin: "Message is too short",
-        messageRequired: "Required",
-      },
+        "Front-End Engineer building fast, clean React & Tailwind CSS web interfaces.",
+      cta: "ENTER PORTFOLIO",
+      skip: "SKIP",
+    },
+
+    hero: {
+      avatarSrc: "/hero-portrait.png",
+      name: "Abdullah Gomaa",
+      headline: "Front-End Developer · React & Tailwind CSS",
+      subline:
+        "Crafting responsive, performance-first web applications with clean architecture and bilingual RTL/LTR precision.",
+      primaryCta: "View Projects",
+      secondaryCta: "About Me",
+      metaBar: [
+        { label: "ROLE", value: "FRONT-END DEV" },
+        { label: "STACK", value: "REACT · TAILWIND · TS" },
+        { label: "LOCATION", value: "EGYPT" },
+        { label: "STATUS", value: "OPEN TO WORK" },
+      ],
+    },
+
+    about: {
+      index: "02",
+      kicker: "ABOUT",
+      title: "Engineering calm interfaces",
+      lead: "Front-End developer turning complex product requirements into clear, responsive React applications.",
+      body: "I focus on maintainable component architecture, predictable state management, and fast rendering across browsers. Every interface is built from first principles with clean code, bilingual RTL/LTR balance, and practical performance in mind.",
+      stackLabel: "CORE TOOLING",
+      certsLabel: "CREDENTIALS",
+      pillarsLabel: "HOW I WORK",
+      highlights: [
+        { label: "Role", value: "Front-End Dev" },
+        { label: "Focus", value: "React & UI" },
+        { label: "Delivery", value: "Clean & Fast" },
+      ],
+      stack: [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Zustand",
+        "React Router",
+        "Formik & Yup",
+        "Axios",
+        "Bootstrap",
+        "Git / GitHub",
+      ],
+      certificates: [
+        {
+          title: "Front-End Development Diploma",
+          issuer: "EraaSoft",
+          period: "2026",
+          focus:
+            "Figma to Code, HTML5, CSS3, Bootstrap, JavaScript, React, Tailwind CSS, Zustand, Formik, Yup, Axios",
+        },
+        {
+          title: "Computer Science & Software Foundations",
+          issuer: "University Coursework",
+          period: "2026",
+          focus:
+            "C++ Data Structures (Linked Lists, Stacks, Queues), C#, SQL Server",
+        },
+      ],
+      pillars: [
+        {
+          title: "Maintainable Architecture",
+          detail:
+            "Predictable component boundaries, clean state flow, and zero unnecessary abstractions.",
+        },
+        {
+          title: "Real-World Frame Budget",
+          detail:
+            "Smooth scrolling and responsive interactions prioritized over heavy visual gimmicks.",
+        },
+        {
+          title: "Bilingual Editorial Craft",
+          detail:
+            "Deliberate RTL/LTR layout parity, clean typography, and consistent spacing tokens.",
+        },
+      ],
+    },
+
+    services: {
+      index: "03",
+      kicker: "SERVICES",
+      title: "Capabilities",
+      lead: "End-to-end front-end execution from design handoff to production deployment.",
+      cta: "START A PROJECT",
+      items: [
+        {
+          tag: "REACT / SPA",
+          title: "Front-End Web Applications",
+          timeline: "2–4 weeks",
+          description:
+            "Building responsive, component-driven web apps with predictable state, clean routing, and validated forms.",
+          deliverables: [
+            "Modular React component architecture",
+            "REST API & Zustand state integration",
+            "Form validation with Formik & Yup",
+            "Cross-browser & mobile responsive QA",
+          ],
+          stack: ["React", "Tailwind CSS", "Zustand", "Axios", "React Router"],
+        },
+        {
+          tag: "UI / LANDING",
+          title: "Design-to-Code & Landing Pages",
+          timeline: "1–2 weeks",
+          description:
+            "Translating Figma designs into crisp, high-converting dark/light interfaces with full Arabic & English support.",
+          deliverables: [
+            "Tokenized dark & light theme system",
+            "Full RTL / LTR bilingual parity",
+            "Fast load speed & semantic HTML",
+            "Clean Git repository handoff",
+          ],
+          stack: ["HTML5", "CSS3", "Tailwind CSS", "Inter & Cairo"],
+        },
+        {
+          tag: "SCALING",
+          title: "TypeScript & Next.js Builds",
+          timeline: "Scoped",
+          description:
+            "Structuring modern web projects with strict type safety, scalable routing, and clean release workflows.",
+          deliverables: [
+            "Type-safe components & API models",
+            "Structured Next.js App Router setup",
+            "Performance & render optimization",
+            "Clear documentation & commit history",
+          ],
+          stack: ["TypeScript", "Next.js", "Tailwind CSS", "Git / GitHub"],
+        },
+      ],
+    },
+
+    projects: {
+      index: "04",
+      kicker: "PROJECTS",
+      title: "Selected Work",
+      lead: "Practical web applications built with clean structure, real state flows, and responsive UI.",
+      items: [
+        {
+          name: "AG. Studio Portfolio",
+          year: "2026",
+          summary:
+            "Bilingual personal front-end portfolio featuring dark/light theming, glassmorphic surfaces, and continuous editorial scroll.",
+          stack: ["React", "Tailwind CSS", "Zustand", "React Router"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+        {
+          name: "Operations & Payment Dashboard",
+          year: "2026",
+          summary:
+            "Client-side management dashboard for tracking users, active jobs, and payment statuses with instant filtering and persistence.",
+          stack: ["JavaScript", "HTML5", "CSS3", "LocalStorage"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+        {
+          name: "Full-Stack E-Commerce Front-End",
+          year: "2026",
+          summary:
+            "Multi-route React storefront with cart state, authenticated user flows, schema-validated forms, and live API integration.",
+          stack: ["React", "Tailwind CSS", "Axios", "Formik", "Yup"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+      ],
+    },
+
+    contact: {
+      index: "05",
+      kicker: "CONTACT",
+      title: "Let’s work together",
+      lead: "Have a front-end project, landing page, or React build in mind? Reach out directly through any of my links below.",
+      email: "abdullah.m.gomaa1@gmail.com",
+      location: "Egypt",
+      links: [
+        {
+          id: "email",
+          label: "Email",
+          value: "abdullah.m.gomaa1@gmail.com",
+          href: "mailto:abdullah.m.gomaa1@gmail.com",
+          external: false,
+          icon: "mail",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          value: "github.com/Abdullah-Gomaa-1",
+          href: "https://github.com/Abdullah-Gomaa-1",
+          external: true,
+          icon: "github",
+        },
+        {
+          id: "linkedin",
+          label: "LinkedIn",
+          value: "linkedin.com/in/abdullah-gomaa",
+          href: "https://linkedin.com",
+          external: true,
+          icon: "linkedin",
+        },
+        {
+          id: "portfolio",
+          label: "Portfolio",
+          value: "ag-studio.dev",
+          href: "#hero",
+          external: false,
+          icon: "globe",
+        },
+      ],
     },
   },
+
   ar: {
     nav: {
-      home: "الرئيسية",
-      about: "عني",
-      services: "الخدمات",
-      projects: "المشاريع",
-      contact: "تواصل",
-      switchToLight: "التبديل إلى الوضع الفاتح",
-      switchToDark: "التبديل إلى الوضع الداكن",
-      switchLang: "التبديل إلى الإنجليزية",
-      langBadge: "EN",
+      chapters: ["الرئيسية", "نبذة عني", "الخدمات", "المشاريع", "تواصل"],
+      replayIntro: "المقدمة",
+      langLabel: "EN",
+      themeToLight: "التبديل إلى الوضع النهاري",
+      themeToDark: "التبديل إلى الوضع الليلي",
     },
-    hero: {
-      badge: "مطور واجهات أمامية • REACT و VITE و TAILWIND",
-      title: "واجهات ويب نظيفة وسريعة مبنية بانضباط",
-      description:
-        "طالب جامعي ومطور واجهات أمامية أعمل على بناء تطبيقات React متجاوبة وأنظمة Design Tokens وتجارب تفاعلية واضحة بحالة مستقرة وهيكلة قابلة للصيانة.",
-      primaryCta: "شاهد المشاريع",
-      secondaryCta: "تواصل معي",
-      monogram: "FE",
-    },
-    about: {
-      eyebrow: "نبذة عني",
-      title: "وضوح الكود قبل التعقيد",
-      p1: "أدرس في الجامعة وأعمل على تطوير واجهات أمامية قابلة للتوسع باستخدام Vite و Tailwind CSS و react-router-dom و axios و zustand و formik و yup.",
-      p2: "أعتمد على التطوير التدريجي والشفاف بعيداً عن التجريدات الثقيلة، مع خبرة عملية في DOM و localStorage وإدارة مستودعات GitHub بنظام Conventional Commits إلى جانب قواعد بيانات سطح المكتب بـ C# و SQL Server.",
-      highlights: [
-        { label: "الأدوات الأساسية", value: "React • Vite • Tailwind" },
-        { label: "الحالة والنماذج", value: "Zustand • Formik • Yup" },
-        { label: "الهندسة", value: "Git • Conventional Commits" },
-      ],
-    },
-    services: {
-      eyebrow: "الخدمات",
-      title: "ماذا أقدم",
-      items: [
-        {
-          id: "react-apps",
-          title: "تطبيقات React و Vite",
-          description:
-            "بناء مواقع ومعارض أعمال متعددة الأقسام مربوطة بـ react-router-dom و axios و zustand ونماذج تحقق بـ formik و yup.",
-        },
-        {
-          id: "design-tokens",
-          title: "أنظمة تصميم وأسطح زجاجية",
-          description:
-            "متغيرات CSS مركزية وانتقالات دائرية بين الدارك واللايت وتخطيطات متجاوبة بدون قيم صريحة.",
-        },
-        {
-          id: "crud-systems",
-          title: "واجهات إدارة وبيانات",
-          description:
-            "جداول ديناميكية وحفظ محلي عبر localStorage وتدفقات عمل منظمة بتاريخ Git نظيف.",
-        },
-      ],
-    },
-    projects: {
-      eyebrow: "المشاريع",
-      title: "أعمال مختارة",
-      filterAll: "الكل",
-      viewDetails: "معاينة",
-      closeModal: "إغلاق",
-      highlightsLabel: "أبرز تفاصيل التنفيذ",
-      stackLabel: "التقنيات",
-      repoLabel: "مستودع GitHub",
-      demoLabel: "معاينة مباشرة",
-      items: [
-        {
-          id: "user-management-app",
-          category: "CRUD والحالة",
-          filter: "JavaScript",
-          title: "لوحة إدارة المستخدمين",
-          summary:
-            "تطبيق ويب يدعم الحفظ في localStorage وعرض الجداول ديناميكياً وتعديل السجلات مباشرة بـ HTML و CSS و JavaScript.",
-          details:
-            "مبني على مزامنة مباشرة مع localStorage بحيث تظل صفوف الجدول متطابقة بعد الإضافة والتعديل والحذف بدون إعادة تحميل.",
-          highlights: [
-            "تحديث ديناميكي للجدول عبر querySelector و innerHTML",
-            "تعديل مباشر للسجلات مع تحقق قبل الحفظ",
-            "فصل واضح بين منطق البيانات والعرض",
-          ],
-          stack: ["HTML", "CSS", "JavaScript", "localStorage"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-        {
-          id: "todo-coursework",
-          category: "مشاريع دراسية",
-          filter: "Bootstrap",
-          title: "مساحة مهام تفاعلية (Todo)",
-          summary:
-            "إدارة المهام من إضافة وتحديد الإنجاز والتعديل والحذف ضمن تسليمات المقرر الدراسي.",
-          details:
-            "يركز على تخطيط متجاوب واستجابة فورية لإدارة المهام الدراسية باستخدام Bootstrap و JavaScript.",
-          highlights: [
-            "تبديل حالة الإنجاز بوضوح بصري مباشر",
-            "تعديل سريع للمهام مع الحفاظ على بساطة الكود",
-            "مجهز ومراجع لتسليم المقرر الدراسي",
-          ],
-          stack: ["Bootstrap", "JavaScript", "DOM"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-        {
-          id: "automotive-portal",
-          category: "واجهات متعددة الصفحات",
-          filter: "Bootstrap",
-          title: "منصة سيارات وصفحات الدخول",
-          summary:
-            "موقع سيارات متعدد الصفحات مع شاشات تسجيل الدخول وإنشاء الحساب مستوحاة من تصميم Figma للتقييم.",
-          details:
-            "تحويل تصميم Figma إلى صفحات مترابطة ونماذج دخول مع الحفاظ على التباعد والتباين في مختلف المقاسات.",
-          highlights: [
-            "تنقل متناسق بين صفحات العرض وتسجيل الدخول",
-            "مطابقة أبعاد Figma باستخدام Bootstrap",
-            "هيكلة جاهزة للنقل إلى React",
-          ],
-          stack: ["HTML", "CSS", "Bootstrap", "Figma"],
-          repoUrl: "https://github.com",
-          demoUrl: "",
-        },
-      ],
-    },
-    contact: {
-      eyebrow: "تواصل معي",
-      title: "لنبدأ عملاً متقناً",
+
+    intro: {
+      kicker: "01 // بوابة الدخول",
+      title: "عبد الله جمعة",
       subtitle:
-        "متاح للتدريب في الواجهات الأمامية، الوظائف المبتدئة، ومراجعات الكود.",
-      nameLabel: "الاسم",
-      emailLabel: "البريد الإلكتروني",
-      messageLabel: "الرسالة",
-      submit: "إرسال الرسالة",
-      sentMessage: "تم التحقق من الرسالة بنجاح.",
-      validation: {
-        nameMin: "الاسم قصير جداً",
-        nameRequired: "الاسم مطلوب",
-        emailInvalid: "البريد الإلكتروني غير صالح",
-        emailRequired: "البريد الإلكتروني مطلوب",
-        messageMin: "الرسالة قصيرة جداً",
-        messageRequired: "الرسالة مطلوبة",
-      },
+        "مهندس واجهات أمامية أبني تطبيقات ويب سريعة ومنظمة باستخدام React وTailwind CSS.",
+      cta: "دخول البورتفوليو",
+      skip: "تخطي",
+    },
+
+    hero: {
+      avatarSrc: "/hero-portrait.png",
+      name: "عبد الله جمعة",
+      headline: "مطور واجهات أمامية · React & Tailwind CSS",
+      subline:
+        "أبني واجهات ويب سريعة ومتجاوبة بمعمارية كود نظيفة وتجربة مستخدم متوازنة باللغتين العربية والإنجليزية.",
+      primaryCta: "استعراض المشاريع",
+      secondaryCta: "نبذة عني",
+      metaBar: [
+        { label: "التخصص", value: "FRONT-END DEV" },
+        { label: "التقنيات", value: "REACT · TAILWIND · TS" },
+        { label: "الموقع", value: "EGYPT" },
+        { label: "الحالة", value: "OPEN TO WORK" },
+      ],
+    },
+
+    about: {
+      index: "02",
+      kicker: "نبذة عني",
+      title: "هندسة واجهات واضحة وسريعة",
+      lead: "مطور Front-End أحوّل متطلبات المشاريع إلى تطبيقات React منظمة وسهلة الاستخدام.",
+      body: "أركز على تقسيم المكونات بشكل قابل للصيانة، وإدارة الحالة بوضوح، وضمان سلاسة الأداء على مختلف المتصفحات والأجهزة. كل واجهة تُبنى من الأساس بكود نظيف وتناسق كامل بين العربية (RTL) والإنجليزية (LTR).",
+      stackLabel: "الأدوات الأساسية",
+      certsLabel: "الاعتمادات والمسار",
+      pillarsLabel: "طريقة العمل",
+      highlights: [
+        { label: "الدور", value: "مطور واجهات" },
+        { label: "التركيز", value: "React & UI" },
+        { label: "التسليم", value: "سريع ومنظم" },
+      ],
+      stack: [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Zustand",
+        "React Router",
+        "Formik & Yup",
+        "Axios",
+        "Bootstrap",
+        "Git / GitHub",
+      ],
+      certificates: [
+        {
+          title: "دبلومة تطوير الواجهات الأمامية (Front-End)",
+          issuer: "EraaSoft",
+          period: "2026",
+          focus:
+            "Figma to Code, HTML5, CSS3, Bootstrap, JavaScript, React, Tailwind CSS, Zustand, Formik, Yup, Axios",
+        },
+        {
+          title: "أساسيات علوم الحاسب وهياكل البيانات",
+          issuer: "الدراسة الجامعية",
+          period: "2026",
+          focus:
+            "C++ Data Structures (Linked Lists, Stacks, Queues), C#, SQL Server",
+        },
+      ],
+      pillars: [
+        {
+          title: "معمارية قابلة للصيانة",
+          detail:
+            "تقسيم واضح للمكونات وتدفق منطقي للبيانات بدون تعقيد أو كود زائد.",
+        },
+        {
+          title: "أداء فعلي على المتصفح",
+          detail:
+            "أولوية لسرعة التحميل وسلاسة التمرير والاستجابة قبل أي مؤثرات ثقيلة.",
+        },
+        {
+          title: "توازن حقيقي بين اللغتين",
+          detail:
+            "ضبط دقيق لاتجاهات RTL وLTR والمسافات والخطوط في كل شاشة.",
+        },
+      ],
+    },
+
+    services: {
+      index: "03",
+      kicker: "الخدمات",
+      title: "ما أقدمه",
+      lead: "تنفيذ متكامل للواجهات الأمامية من استلام التصميم وحتى التسليم النهائي.",
+      cta: "ابدأ مشروعك",
+      items: [
+        {
+          tag: "REACT / SPA",
+          title: "تطوير تطبيقات الويب التفاعلية",
+          timeline: "2–4 أسابيع",
+          description:
+            "بناء تطبيقات React متكاملة بإدارة حالة منظمة، وتنقل سلس بين الصفحات، ونماذج إدخال محققة بالكامل.",
+          deliverables: [
+            "معمارية مكونات React قابلة للتوسع",
+            "ربط APIs وإدارة الحالة بـ Zustand",
+            "التحقق من البيانات بـ Formik & Yup",
+            "اختبار التجاوب على الموبايل والديسكتوب",
+          ],
+          stack: ["React", "Tailwind CSS", "Zustand", "Axios", "React Router"],
+        },
+        {
+          tag: "UI / LANDING",
+          title: "تحويل التصاميم وصفحات الهبوط",
+          timeline: "1–2 أسبوع",
+          description:
+            "تحويل ملفات Figma إلى واجهات حديثة تدعم الوضع الليلي والنهاري واللغتين العربية والإنجليزية بدقة.",
+          deliverables: [
+            "نظام ألوان متكامل Dark & Light",
+            "دعم كامل لاتجاهي RTL وLTR",
+            "سرعة تحميل عالية وكود دلالي نظيف",
+            "تسليم منظم عبر Git / GitHub",
+          ],
+          stack: ["HTML5", "CSS3", "Tailwind CSS", "Inter & Cairo"],
+        },
+        {
+          tag: "SCALING",
+          title: "تطوير مشاريع TypeScript وNext.js",
+          timeline: "حسب النطاق",
+          description:
+            "بناء وتطوير المشاريع الحديثة بأنواع بيانات صارمة وبنية مسارات واضحة وسهلة الصيانة.",
+          deliverables: [
+            "تغطية TypeScript للمكونات والبيانات",
+            "تنظيم مسارات Next.js App Router",
+            "تحسين الأداء وتقليل حجم الحزم",
+            "توثيق واضح وسجل تحديثات مرتب",
+          ],
+          stack: ["TypeScript", "Next.js", "Tailwind CSS", "Git / GitHub"],
+        },
+      ],
+    },
+
+    projects: {
+      index: "04",
+      kicker: "المشاريع",
+      title: "أعمال مختارة",
+      lead: "تطبيقات ويب عملية مبنية بهيكلة نظيفة وتجربة استخدام سريعة.",
+      items: [
+        {
+          name: "AG. Studio Portfolio",
+          year: "2026",
+          summary:
+            "بورتفوليو شخصي ثنائي اللغة يدعم الوضع الليلي والنهاري وتصميم الزجاج الشفاف مع تمرير سلس.",
+          stack: ["React", "Tailwind CSS", "Zustand", "React Router"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+        {
+          name: "لوحة إدارة العمليات والمدفوعات",
+          year: "2026",
+          summary:
+            "لوحة تحكم لإدارة المستخدمين والمهام وحالات الدفع مع فلترة فورية وحفظ محلي للبيانات.",
+          stack: ["JavaScript", "HTML5", "CSS3", "LocalStorage"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+        {
+          name: "واجهة متجر إلكتروني متكامل",
+          year: "2026",
+          summary:
+            "متجر React متعدد الصفحات يشمل سلة مشتريات، تسجيل دخول، نماذج محققة، وربط حي مع الـ API.",
+          stack: ["React", "Tailwind CSS", "Axios", "Formik", "Yup"],
+          demoUrl: "https://github.com/Abdullah-Gomaa-1",
+          repoUrl: "https://github.com/Abdullah-Gomaa-1",
+        },
+      ],
+    },
+
+    contact: {
+      index: "05",
+      kicker: "تواصل",
+      title: "خلّينا نشتغل سوا",
+      lead: "عندك مشروع واجهة أمامية أو صفحة هبوط أو تطبيق React؟ تقدر تتواصل معايا مباشرة من أي لينك هنا.",
+      email: "abdullah.m.gomaa1@gmail.com",
+      location: "مصر",
+      links: [
+        {
+          id: "email",
+          label: "البريد الإلكتروني",
+          value: "abdullah.m.gomaa1@gmail.com",
+          href: "mailto:abdullah.m.gomaa1@gmail.com",
+          external: false,
+          icon: "mail",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          value: "github.com/Abdullah-Gomaa-1",
+          href: "https://github.com/Abdullah-Gomaa-1",
+          external: true,
+          icon: "github",
+        },
+        {
+          id: "linkedin",
+          label: "LinkedIn",
+          value: "linkedin.com/in/abdullah-gomaa",
+          href: "https://linkedin.com",
+          external: true,
+          icon: "linkedin",
+        },
+        {
+          id: "portfolio",
+          label: "معرض الأعمال",
+          value: "ag-studio.dev",
+          href: "#hero",
+          external: false,
+          icon: "globe",
+        },
+      ],
     },
   },
 };

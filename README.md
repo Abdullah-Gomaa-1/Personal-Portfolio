@@ -1,13 +1,24 @@
 # Abdullah Gomaa — Personal Portfolio
 
-A modern, dark-themed personal portfolio built with React, Vite, and Tailwind CSS to showcase my front-end development projects, technical skills, and contact channels.
+Bilingual (RTL/LTR) personal portfolio built with React 19, Vite, and Tailwind CSS v4, featuring dark/light theming, glassmorphic UI components, and direct contact channels.
 
-## Tech Stack & Library Roles
+## Features
 
-- **`react-router-dom`**: Manages client-side navigation and routing across portfolio views (`/`, `/projects`, `/contact`) without full-page reloads.
-- **`tailwindcss` (`@tailwindcss/vite`)**: Provides utility-first styling powered by centralized `@theme` design tokens (colors, typography, spacing, and border radii) to maintain UI consistency without hardcoded values.
-- **`zustand`**: Handles lightweight global UI state across components, such as mobile menu toggles and active project category filters.
-- **`axios`**: Manages HTTP requests to external APIs, including fetching live repository statistics from the GitHub API and submitting contact form payloads.
-- **`formik`**: Controls form state, input handling, and submission lifecycle for the portfolio's interactive "Contact Me" form.
-- **`yup`**: Defines strict client-side validation schemas (email format, required fields, minimum message length) integrated with Formik before sending messages.
-- **`react-icons`**: Supplies crisp, scalable vector icons for navigation controls, social links, external project links, and UI indicators.
+- **5 Core Sections:** Hero, About, Services, Projects, and Contact.
+- **Bilingual Support (RTL / LTR):** Centralized copy in `src/data/translations.js` with `Cairo` (Arabic) and `Inter` (English).
+- **Theme & UI State:** Dark/light mode and navigation state managed via `zustand`.
+- **Direct Contact:** Quick email copy action alongside direct links (email and GitHub: `https://github.com/Abdullah-Gomaa-1`).
+
+## Tech Stack
+
+- **React 19** + **Vite**
+- **Tailwind CSS v4** (`@tailwindcss/vite`) with `@theme` design tokens
+- **react-router-dom** for client-side routing (`basename={import.meta.env.BASE_URL}`)
+- **zustand** for global UI state (theme, language, navigation)
+- **react-icons** for UI and social icons
+
+## Getting Started
+
+```bash
+npm install
+npm run dev

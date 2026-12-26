@@ -1,243 +1,210 @@
 import { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
-import {
-  FiHome,
-  FiUser,
-  FiGrid,
-  FiFolder,
-  FiMail,
-  FiSun,
-  FiMoon,
-} from "react-icons/fi";
+import { FiSun, FiMoon, FiRotateCcw, FiMenu, FiX } from "react-icons/fi";
 import useUiStore from "../store/useUiStore";
 import { translations } from "../data/translations";
 
+const SECTION_IDS = ["hero", "about", "services", "projects", "contact"];
+
 function Navbar() {
-  const {
-    activeSection,
-    setActiveSection,
-    theme,
-    toggleTheme,
-    lang,
-    toggleLang,
-  } = useUiStore();
-  const [hoveredId, setHoveredId] = useState(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const lang = useUiStore((s) => s.lang);
+  const theme = useUiStore((s) => s.theme);
+  const toggleLang = useUiStore((s) => s.toggleLang);
+  const toggleTheme = useUiStore((s) => s.toggleTheme);
+  const replayIntro = useUiStore((s) => s.replayIntro);
 
-  const t = translations[lang]?.nav || translations.en.nav;
+  const [activeSection, setActiveSection] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { id: "home", name: t.home, href: "#home", icon: FiHome },
-    { id: "about", name: t.about, href: "#about", icon: FiUser },
-    { id: "services", name: t.services, href: "#services", icon: FiGrid },
-    { id: "projects", name: t.projects, href: "#projects", icon: FiFolder },
-    { id: "contact", name: t.contact, href: "#contact", icon: FiMail },
-  ];
+  const t = translations[lang] || translations.en;
+  const chapters = t.nav.chapters;
 
-  // مزامنة كلاس light و dir و lang مع html
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "light") {
-      root.classList.add("light");
-    } else {
-      root.classList.remove("light");
-    }
-    root.dir = lang === "ar" ? "rtl" : "ltr";
-    root.lang = lang;
-  }, [theme, lang]);
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      Boolean
+    );
+    if (!elements.length) return;
 
-  // تبديل الثيم بأنيميشن الكورة من مكان ضغطة الزرار
-  const handleThemeToggle = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
-    const y = event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
+    const updateActiveFromScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let currentIndex = 0;
 
-    const maxX = Math.max(x, window.innerWidth - x);
-    const maxY = Math.max(y, window.innerHeight - y);
-    const radius = Math.hypot(maxX, maxY);
-
-    const root = document.documentElement;
-    root.style.setProperty("--theme-x", `${x}px`);
-    root.style.setProperty("--theme-y", `${y}px`);
-    root.style.setProperty("--theme-r", `${radius}px`);
-
-    const applyThemeChange = () => {
-      root.classList.add("theme-transitioning");
-      flushSync(() => {
-        toggleTheme();
+      elements.forEach((el, index) => {
+        if (el.offsetTop <= marker) {
+          currentIndex = index;
+        }
       });
-      const nextTheme = useUiStore.getState().theme;
-      if (nextTheme === "light") {
-        root.classList.add("light");
-      } else {
-        root.classList.remove("light");
-      }
+
+      setActiveSection(currentIndex);
     };
-
-    if (typeof document.startViewTransition === "function") {
-      const transition = document.startViewTransition(applyThemeChange);
-      transition.finished.finally(() => {
-        root.classList.remove("theme-transitioning");
-      });
-    } else {
-      applyThemeChange();
-      root.classList.remove("theme-transitioning");
-    }
-  };
-
-  // حساب نسبة امتلاء الكبسولة وحالة التمرير
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 20);
-
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const progress = docHeight > 0 ? (currentScrollY / docHeight) * 100 : 0;
-      setScrollProgress(Math.min(100, Math.max(0, progress)));
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // تتبع القسم النشط أثناء التمرير
-  useEffect(() => {
-    const sectionIds = ["home", "about", "services", "projects", "contact"];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (!sections.length) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
+      () => {
+        updateActiveFromScroll();
       },
       {
-        rootMargin: "-35% 0px -50% 0px",
-        threshold: 0.1,
+        root: null,
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: 0,
       }
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [setActiveSection]);
+    elements.forEach((el) => observer.observe(el));
+    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+    updateActiveFromScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveFromScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleThemeClick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+  };
+
+  const handleSelectSection = (index) => {
+    const id = SECTION_IDS[index];
+    const target = document.getElementById(id);
+    setActiveSection(index);
+    setMobileMenuOpen(false);
+
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
 
   return (
-    <header className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-fit max-w-[95vw]">
-      <nav
-        aria-label="Primary Navigation"
-        onMouseLeave={() => setHoveredId(null)}
-        className={`glass-panel relative overflow-hidden flex items-center gap-1.5 sm:gap-2 p-2 rounded-full border transition-all duration-300 ease-out ${
-          isScrolled
-            ? "border-glass-rim shadow-xl shadow-accent/15"
-            : "border-border-subtle shadow-lg shadow-accent/10"
-        }`}
-      >
-        {/* لمعان زجاجي علوي خفيف */}
+    <header
+      dir="ltr"
+      className="fixed top-2.5 sm:top-4 inset-x-0 z-40 px-3 sm:px-8"
+    >
+      <div className="max-w-[var(--spacing-nav-max)] mx-auto">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-glass-highlight to-transparent"
-        />
-
-        {/* تعبئة السكرول داخل الكبسولة */}
-        <div
-          aria-hidden="true"
-          style={{ width: `${scrollProgress}%` }}
-          className="pointer-events-none absolute inset-y-0 start-0 bg-gradient-to-r from-accent/20 via-accent/30 to-accent/20 border-e border-accent/60 transition-[width] duration-150 ease-out"
-        />
-
-        {navLinks.map((link) => {
-          const Icon = link.icon;
-          const isActive = activeSection === link.id;
-          const isHovered = hoveredId === link.id;
-
-          return (
-            <a
-              key={link.id}
-              href={link.href}
-              aria-current={isActive ? "page" : undefined}
-              onClick={() => setActiveSection(link.id)}
-              onMouseEnter={() => setHoveredId(link.id)}
-              className={`group relative z-10 flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300 ease-out active:scale-95 ${
-                isHovered
-                  ? "px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base"
-                  : "px-3 sm:px-4 py-2 text-nav"
-              } ${
-                isActive
-                  ? "bg-accent/90 text-white shadow-md shadow-accent/35 ring-1 ring-glass-highlight"
-                  : "text-text-muted hover:text-text-primary hover:bg-card-hover/80"
-              }`}
-            >
-              <Icon
-                className={`shrink-0 transition-all duration-300 ease-out ${
-                  isHovered ? "text-lg sm:text-xl" : "text-base sm:text-lg"
-                }`}
-              />
-              <span className="hidden sm:inline">{link.name}</span>
-
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="hidden sm:block w-1.5 h-1.5 rounded-full bg-white/90"
-                />
-              )}
-
-              {isHovered && (
-                <span className="sm:hidden absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-btn bg-bg-surface border border-border-subtle text-subtitle text-text-primary whitespace-nowrap pointer-events-none shadow-md">
-                  {link.name}
-                </span>
-              )}
-            </a>
-          );
-        })}
-
-        <div className="relative z-10 w-px h-6 bg-border-subtle mx-0.5 sm:mx-1" />
-
-        {/* زر تبديل اللغة AR / EN */}
-        <button
-          type="button"
-          onClick={toggleLang}
-          onMouseEnter={() => setHoveredId("lang")}
-          aria-label={t.switchLang}
-          title={t.switchLang}
-          className={`relative z-10 flex items-center justify-center rounded-full text-subtitle font-bold tracking-wider text-text-muted hover:text-accent hover:bg-card-hover/80 transition-all duration-300 ease-out active:scale-95 cursor-pointer ${
-            hoveredId === "lang" ? "px-3.5 py-2.5" : "px-2.5 py-2"
+          className={`h-14 px-2.5 sm:px-3 flex items-center justify-between gap-2 sm:gap-4 rounded-card transition-colors ${
+            scrolled || mobileMenuOpen
+              ? "glass-panel border border-border-subtle/80"
+              : ""
           }`}
         >
-          {t.langBadge}
-        </button>
-
-        {/* زر الدارك / لايت مع أنيميشن الكورة */}
-        <button
-          type="button"
-          onClick={handleThemeToggle}
-          onMouseEnter={() => setHoveredId("theme")}
-          aria-label={theme === "dark" ? t.switchToLight : t.switchToDark}
-          title={theme === "dark" ? t.switchToLight : t.switchToDark}
-          className={`relative z-10 flex items-center justify-center rounded-full text-text-muted hover:text-accent hover:bg-card-hover/80 transition-all duration-300 ease-out active:scale-95 cursor-pointer ${
-            hoveredId === "theme"
-              ? "px-3.5 py-2.5 text-lg sm:text-xl"
-              : "p-2.5 text-base sm:text-lg"
-          }`}
-        >
-          <span
-            className={`transition-transform duration-300 ${
-              hoveredId === "theme" ? "rotate-12 scale-110" : "rotate-0"
-            }`}
+          <button
+            type="button"
+            onClick={() => handleSelectSection(0)}
+            className="text-left leading-none shrink-0 cursor-pointer min-w-0"
           >
-            {theme === "dark" ? <FiSun /> : <FiMoon />}
-          </span>
-        </button>
-      </nav>
+            <span className="block font-mono text-[11px] sm:text-xs font-bold tracking-widest text-text-primary truncate">
+              AG. STUDIO // 2027
+            </span>
+            <span className="block font-mono text-[10px] tracking-widest text-text-muted mt-1.5">
+              EDITION // 0{activeSection + 1}
+            </span>
+          </button>
+
+          <nav
+            dir={lang === "ar" ? "rtl" : "ltr"}
+            className="hidden md:flex items-center gap-6"
+          >
+            {chapters.slice(1).map((label, idx) => {
+              const index = idx + 1;
+              const active = activeSection === index;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => handleSelectSection(index)}
+                  className={`font-mono text-xs uppercase tracking-widest whitespace-nowrap transition-colors cursor-pointer ${
+                    active
+                      ? "text-accent-soft"
+                      : "text-text-muted hover:text-text-primary"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={replayIntro}
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-btn font-mono text-[11px] bg-bg-surface/80 hover:bg-card-hover border border-border-subtle text-text-muted hover:text-text-primary transition-colors cursor-pointer"
+            >
+              <FiRotateCcw />
+              <span>{t.nav.replayIntro}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="px-2.5 py-1 rounded-btn font-mono text-[11px] font-semibold bg-bg-surface/80 hover:bg-card-hover border border-border-subtle text-text-primary transition-colors cursor-pointer"
+            >
+              {t.nav.langLabel}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleThemeClick}
+              aria-label={
+                theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark
+              }
+              className="w-8 h-8 rounded-btn bg-bg-surface/80 hover:bg-card-hover border border-border-subtle text-text-primary flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {theme === "dark" ? <FiSun /> : <FiMoon />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Menu"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden w-8 h-8 rounded-btn bg-accent text-white flex items-center justify-center cursor-pointer"
+            >
+              {mobileMenuOpen ? <FiX /> : <FiMenu />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div
+          dir={lang === "ar" ? "rtl" : "ltr"}
+          className="md:hidden glass-panel max-w-[var(--spacing-nav-max)] mx-auto mt-2 p-3 rounded-card border border-glass-rim grid grid-cols-2 gap-2"
+        >
+          {chapters.map((label, index) => {
+            const active = activeSection === index;
+            return (
+              <button
+                key={label}
+                type="button"
+                onClick={() => handleSelectSection(index)}
+                className={`px-3.5 py-2.5 rounded-btn text-nav font-semibold text-start transition-colors cursor-pointer ${
+                  active
+                    ? "bg-accent text-white"
+                    : "bg-bg-surface/70 text-text-primary hover:bg-card-hover"
+                }`}
+              >
+                0{index + 1} · {label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }
